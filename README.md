@@ -95,4 +95,4 @@ git checkout ab7ee5c
 
 ## Author
 
-Duong Quang Hung. I fix one bug at a time this way: [how it works](https://hunggithubuser.github.io/reliable-backend/en.html).
+Duong Quang Hung. I fix one bug at a time this way: [how it works](https://hunggithubuser.github.io/reliable-backend/bugfix.html).
