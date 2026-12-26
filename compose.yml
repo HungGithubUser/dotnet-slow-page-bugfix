@@ -12,7 +12,7 @@ services:
       interval: 1s
       retries: 60
 
-  test:
+  test: &app
     build: .
     cpus: 2
     environment:
@@ -21,3 +21,7 @@ services:
     depends_on:
       db:
         condition: service_healthy
+
+  measure:
+    <<: *app
+    command: sh measure.sh
