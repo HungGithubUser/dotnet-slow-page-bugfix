@@ -12,7 +12,7 @@ public class UnpaidModel(BrightpaneDb db) : PageModel
     public async Task OnGetAsync()
     {
         var customers = await db.Customers
-            .Include(c => c.Invoices)
+            .Include(c => c.Invoices.Where(i => i.Total > i.Payments.Sum(p => p.Amount)))
             .ThenInclude(i => i.Payments)
             .ToListAsync();
 
