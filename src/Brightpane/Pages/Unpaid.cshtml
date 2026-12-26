@@ -1,0 +1,17 @@
+@page "/unpaid"
+@model Brightpane.Pages.UnpaidModel
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Unpaid invoices</title></head>
+<body>
+<h1>Unpaid invoices</h1>
+<table>
+<tr><th>Customer</th><th>Invoices</th><th>Owes</th><th>Oldest due</th></tr>
+@foreach (var row in Model.Rows)
+{
+<tr><td>@row.Customer</td><td>@row.Invoices</td><td>@row.Owes.ToString("0.00")</td><td>@row.OldestDue.ToString("yyyy-MM-dd")</td></tr>
+}
+</table>
+<p>Total: @Model.Rows.Sum(r => r.Owes).ToString("0.00")</p>
+</body>
+</html>
