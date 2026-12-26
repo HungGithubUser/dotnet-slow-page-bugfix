@@ -1,0 +1,27 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: With the fix, all tests pass
+        run: docker compose run --rm --build test
+      - name: Without the fix, only the new test fails
+        run: |
+          git checkout ab7ee5c -- src
+          docker compose run --rm --build test > before.txt || true
+          cat before.txt
+          grep -q "1010 rows when each had 100" before.txt
+          grep -q "Failed: 1" before.txt
